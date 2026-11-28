@@ -44,7 +44,7 @@ All configuration comes from environment variables. Nothing secret is committed 
 
 The app account is created by `db/99-app-user.sh` on first initialisation of the data volume and only has `SELECT, INSERT` on `users` and `math_operations`: no `DROP`, `UPDATE`, `DELETE` or access to other schemas. Because the account is only created once, changing `DB_PASSWORD` in `.env` later has no effect on MySQL by itself.
 
-`./run.sh` and `.\run.ps1` fill a new `.env` with random values for `MYSQL_ROOT_PASSWORD`, `DB_PASSWORD` and `JWT_SECRET` (the `secret` lines in `run.conf`). The two database passwords are skipped while the `mysql-data` volume exists, because MySQL keeps the passwords it was initialised with: the launcher prints a note and the stack keeps using them. Rotate them as below, or run `./run.sh down -v` and delete `.env` to start over with new ones.
+`./run.sh` and `.\run.ps1` fill a new `.env` with random values for `MYSQL_ROOT_PASSWORD`, `DB_PASSWORD` and `JWT_SECRET` (the `secret` lines in `run.conf`). The two database passwords are skipped while the `mysql-data` volume exists, because MySQL keeps the passwords it was initialised with: the launcher prints a note and the stack falls back to the compose defaults. Keep `.env` as long as you keep the volume: if its generated passwords are lost, the app can no longer log in to MySQL. Rotate them as below, or run `./run.sh down -v` and delete `.env` to start over with new ones.
 
 #### Rotating `DB_PASSWORD`
 
